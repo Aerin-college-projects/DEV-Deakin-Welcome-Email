@@ -2,7 +2,7 @@ async function subscribe() {
 
     const email = document.querySelector(".search").value;
 
-    const response = await fetch("https://dev-deakin-welcome-email.onrender.com/subscribe", {
+    const response = await fetch("/subscribe", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
