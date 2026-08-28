@@ -6,7 +6,7 @@ require("dotenv").config();
 const app = express();
 
 app.use(express.json());
-app.use(express.static("../main"));
+app.use(express.static(".."));
 
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
@@ -32,6 +32,6 @@ app.post("/subscribe", async (req, res) => {
 
 });
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+app.listen(process.env.PORT || 3000, () => {
+    console.log("Server running");
 });
